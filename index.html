@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUR WORLD</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:linear-gradient(145deg,#100d2b,#30205c,#101b3d);
+ text-align:center;
+}
+header{padding:35px 15px 15px}
+.logo{font-size:45px;font-weight:bold;color:#f4d58d}
+.slogan{letter-spacing:3px;color:#d8c8ff;font-size:13px}
+.planet{
+ margin:20px auto;
+ width:180px;height:180px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#b8a4ff,#6850bd 45%,#17133f 75%);
+ box-shadow:0 0 50px #9477ff;
+ display:flex;align-items:center;justify-content:center;
+ font-size:75px;
+}
+h1{font-size:27px}
+p{color:#ddd2f5;line-height:1.7}
+.panel{
+ margin:20px auto;padding:22px;
+ width:90%;max-width:430px;
+ background:#ffffff12;border:1px solid #ffffff35;
+ border-radius:22px;
+}
+select,button{
+ width:100%;padding:15px;margin-top:12px;
+ border:0;border-radius:12px;font-size:16px;
+}
+select{background:#fff;color:#241747}
+button{
+ background:linear-gradient(90deg,#e9c77d,#a88be9);
+ color:#21143c;font-weight:bold;
+ cursor:pointer;
+}
+.avatar{font-size:42px;margin:8px}
+footer{padding:25px;color:#bcb0db;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">OUR WORLD</div>
+ <div class="slogan">PLAY. MEET. CONNECT.</div>
+</header>
+
+<div class="planet">🌍</div>
+
+<h1 id="welcome">مرحباً بك في عالمنا!</h1>
+<p id="intro">عالم افتراضي يجمع اللاعبين من كل مكان.</p>
+
+<div class="panel">
+ <h3 id="languageTitle">اختاري لغتك</h3>
+ <select id="language" onchange="changeLanguage()">
+  <option value="ar">العربية</option>
+  <option value="fr">Français</option>
+  <option value="en">English</option>
+  <option value="es">Español</option>
+  <option value="de">Deutsch</option>
+ </select>
+
+ <h3 id="avatarTitle">اختاري شخصيتك</h3>
+ <div class="avatar">👩🏻‍🚀　🧑🏻‍🚀</div>
+
+ <button onclick="enterWorld()" id="start">
+  ادخلي عالمنا
+ </button>
+ <p id="message"></p>
+</div>
+
+<footer>OUR WORLD © 2026</footer>
+
+<script>
+const translations={
+ ar:{
+  welcome:"مرحباً بك في عالمنا!",
+  intro:"عالم افتراضي يجمع اللاعبين من كل مكان.",
+  language:"اختاري لغتك",
+  avatar:"اختاري شخصيتك",
+  start:"ادخلي عالمنا",
+  message:"أهلاً بك! عالمك الجديد ينتظرك."
+ },
+ fr:{
+  welcome:"Bienvenue dans notre monde !",
+  intro:"Un monde virtuel qui réunit les joueurs.",
+  language:"Choisissez votre langue",
+  avatar:"Choisissez votre personnage",
+  start:"Entrer dans notre monde",
+  message:"Bienvenue ! Votre nouveau monde vous attend."
+ },
+ en:{
+  welcome:"Welcome to our world!",
+  intro:"A virtual world connecting players everywhere.",
+  language:"Choose your language",
+  avatar:"Choose your character",
+  start:"Enter our world",
+  message:"Welcome! Your new world is waiting."
+ },
+ es:{
+  welcome:"¡Bienvenido a nuestro mundo!",
+  intro:"Un mundo virtual que conecta jugadores.",
+  language:"Elige tu idioma",
+  avatar:"Elige tu personaje",
+  start:"Entrar en nuestro mundo",
+  message:"¡Bienvenido! Tu nuevo mundo te espera."
+ },
+ de:{
+  welcome:"Willkommen in unserer Welt!",
+  intro:"Eine virtuelle Welt für Spieler überall.",
+  language:"Wähle deine Sprache",
+  avatar:"Wähle deinen Charakter",
+  start:"Unsere Welt betreten",
+  message:"Willkommen! Deine neue Welt wartet."
+ }
+};
+
+function changeLanguage(){
+ const lang=document.getElementById("language").value;
+ const t=translations[lang];
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.getElementById("welcome").textContent=t.welcome;
+ document.getElementById("intro").textContent=t.intro;
+ document.getElementById("languageTitle").textContent=t.language;
+ document.getElementById("avatarTitle").textContent=t.avatar;
+ document.getElementById("start").textContent=t.start;
+ document.getElementById("message").textContent="";
+}
+
+function enterWorld(){
+ const lang=document.getElementById("language").value;
+ document.getElementById("message").textContent=
+ translations[lang].message;
+}
+</script>
+</body>
+</html>
